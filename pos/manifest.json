@@ -1,0 +1,11 @@
+{
+    "name": "DineTrack POS",
+    "short_name": "DineTrack",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#2A2321",
+    "theme_color": "#C9622B",
+    "description": "Restaurant POS in the browser: tables, kitchen, and billing.",
+    "orientation": "any",
+    "prefer_related_applications": false
+}
