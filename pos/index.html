@@ -35,6 +35,12 @@
       var boot = document.getElementById('boot');
       if (boot) boot.remove();
     });
+    // Ctrl+S saves the open order, so keep the browser's "Save page" dialog away.
+    window.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 's' || e.key === 'S' || e.code === 'KeyS')) {
+        e.preventDefault();
+      }
+    }, true);
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
