@@ -15,6 +15,10 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const path = new URL(e.request.url).pathname;
+  // This worker is registered for the whole site, including the POS.
+  // Leave POS requests to the browser so a publish is not held on an older cached app file.
+  if (path.includes('/pos/')) return;
   e.respondWith(
     fetch(e.request).catch(() => caches.match(e.request).then((r) => r || caches.match('./guest-menu.html')))
   );
